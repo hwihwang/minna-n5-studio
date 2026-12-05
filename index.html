@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minna N5 Studio — Học Tiếng Nhật N5 Toàn Diện</title>
+  <meta name="description" content="Học trọn bộ 25 bài Minna no Nihongo Sơ cấp I (JLPT N5): Từ vựng, Chữ Hán, Giải thích Ngữ pháp tiếng Việt, Flashcard 3D, Ghép thẻ Quizlet, Bài tập, Luyện nghe & Luyện nói." />
+  <meta property="og:title" content="Minna N5 Studio — Học Tiếng Nhật N5 Toàn Diện" />
+  <meta property="og:description" content="Trọn bộ 25 bài Minna no Nihongo Sơ cấp I với 642 từ vựng, 471 chữ Hán, 144 điểm ngữ pháp, Flashcard 3D, Ghép thẻ Quizlet, Luyện nghe & Luyện nói." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">み</div>
+        <div class="brand-text">
+          <span class="brand-title">Minna N5 Studio</span>
+          <span class="brand-sub">みんなの日本語 初級Ⅰ</span>
+        </div>
+        <button class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="Đóng menu">✕</button>
+      </div>
+
+      <nav class="nav-section">
+        <div class="nav-label">Học tập</div>
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">🏠</span>
+          <span>Tổng quan</span>
+        </button>
+        <button class="nav-item" data-view="kana">
+          <span class="nav-icon">あ</span>
+          <span>Bảng chữ cái Kana</span>
+        </button>
+        <button class="nav-item" data-view="lesson">
+          <span class="nav-icon">📘</span>
+          <span>25 Bài Minna N5</span>
+          <span class="nav-badge" id="sidebarLessonBadge">Bài 1</span>
+        </button>
+        <button class="nav-item" data-view="vocabtest">
+          <span class="nav-icon">📝</span>
+          <span>Kiểm tra Từ vựng &amp; Hán</span>
+        </button>
+        <button class="nav-item" data-view="review">
+          <span class="nav-icon">🎯</span>
+          <span>Ôn tập &amp; Đề thi N5</span>
+        </button>
+        <button class="nav-item" data-view="cheatsheet">
+          <span class="nav-icon">📑</span>
+          <span>Bảng chia thể &amp; Trợ từ</span>
+        </button>
+        <button class="nav-item" data-view="mp3">
+          <span class="nav-icon">🎧</span>
+          <span>Phòng Nghe MP3</span>
+        </button>
+      </nav>
+
+      <div class="nav-section lessons-quick-wrap">
+        <div class="nav-label">
+          <span>Danh sách 25 bài</span>
+          <span class="nav-mini-stat" id="completedCountLabel">0/25</span>
+        </div>
+        <div class="lesson-pills" id="sidebarLessonList"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="voice-mini">
+          <label for="voiceSelect">Giọng đọc tiếng Nhật</label>
+          <select id="voiceSelect"></select>
+        </div>
+        <div class="speed-mini">
+          <span>Tốc độ đọc: <strong id="speedLabel">0.9x</strong></span>
+          <input type="range" id="speedRange" min="0.55" max="1.25" step="0.05" value="0.9" />
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu" id="openSidebarBtn" aria-label="Mở menu">☰</button>
+          <div class="topbar-breadcrumb" id="topbarTitle">Tổng quan lộ trình N5</div>
+        </div>
+        <div class="topbar-controls">
+          <label class="toggle-chip" title="Hiện hoặc ẩn phiên âm Romaji">
+            <input type="checkbox" id="toggleRomaji" checked />
+            <span>Romaji</span>
+          </label>
+          <label class="toggle-chip" title="Hiện hoặc ẩn chữ Kanji kèm theo">
+            <input type="checkbox" id="toggleKanji" checked />
+            <span>Kanji</span>
+          </label>
+          <div class="streak-pill" title="Chuỗi ngày học liên tiếp">
+            🔥 <span id="streakCount">1</span> ngày
+          </div>
+          <button class="icon-btn" id="themeToggleBtn" title="Đổi giao diện Sáng / Tối">🌙</button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <!-- Rendered dynamically by js/app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Data scripts (standard scripts so both http://localhost and file:// work seamlessly) -->
+  <script src="data/kana.js"></script>
+  <script src="data/lessons-1-5.js"></script>
+  <script src="data/lessons-6-10.js"></script>
+  <script src="data/lessons-11-15.js"></script>
+  <script src="data/lessons-16-20.js"></script>
+  <script src="data/lessons-21-25.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
